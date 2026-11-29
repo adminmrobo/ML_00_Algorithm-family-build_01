@@ -418,7 +418,7 @@ nav.top .score{flex:0 0 auto}
 <meta name="dcterms.isPartOf" content="Mục lục — Sơ đồ gia phả thuật toán AI">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục bài này">
   <div class="wrap">
@@ -1238,7 +1238,7 @@ heroStage($('heroCv'),{bg:'sc_lab',bgY:.75,fly:'point',robo:'count',motif:functi
 /* ── 03 주성분 분석 ── */
 (function(){var cv=$('pcaCv'),P3=CU.map(function(d){return [d.x[0],d.x[1],d.stay]}),mu=[0,1,2].map(function(j){return ML.mean(P3.map(function(p){return p[j]}))}),sd=[0,1,2].map(function(j){return Math.sqrt(ML.mean(P3.map(function(p){return Math.pow(p[j]-mu[j],2)})))});
  var Z=P3.map(function(p){return p.map(function(v,j){return (v-mu[j])/sd[j]})}),pc=ML.pca(Z,3),ang=0.6,flat=0,target=0;
- $('pcaBars').innerHTML=pc.ratio.map(function(v,i){return '<div class="row"><span>'+['Trục thứ nhất','Trục thứ hai','Trục thứ ba'][i]+'</span><div class="tr"><div class="fl" style="width:'+(v*100)+'%;background:var(--'+(i<2?'gfp':'muted')+')"></div></div><span class="v">'+pct(v)+'</span></div>';}).join('')+'<p class="muted" style="font-size:13px;margin:8px 0 0">Hai trục chứa '+pct(pc.ratio[0]+pc.ratio[1])+'가 담긴다. 세 특징은 단위를 맞춘(표준화) 뒤 계산했다.</p>';
+ $('pcaBars').innerHTML=pc.ratio.map(function(v,i){return '<div class="row"><span>'+['Trục thứ nhất','Trục thứ hai','Trục thứ ba'][i]+'</span><div class="tr"><div class="fl" style="width:'+(v*100)+'%;background:var(--'+(i<2?'gfp':'muted')+')"></div></div><span class="v">'+pct(v)+'</span></div>';}).join('')+'<p class="muted" style="font-size:13px;margin:8px 0 0">Hai trục chứa '+pct(pc.ratio[0]+pc.ratio[1])+'được đưa vào. Ba đặc trưng đã được chuẩn hóa đơn vị (standardization) trước khi tính.</p>';
  function draw(){var H=280,W=fit(cv,H),ctx=cv.getContext('2d'),C=cols(),cx=W/2,cy=H/2+10,S=Math.min(W,H)*.23;ctx.clearRect(0,0,W,H);
   var ca=Math.cos(ang),sa=Math.sin(ang),el=.45;
   function p3(v){var x=v[0]*ca-v[2]*sa,z=v[0]*sa+v[2]*ca,y=v[1];var Y=y*Math.cos(el)-z*Math.sin(el);return [cx+x*S,cy-Y*S];}
@@ -1304,7 +1304,7 @@ var CODE={title:'Tìm nhóm khách hàng khi không có đáp án',sub:'Tái hi�
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>
